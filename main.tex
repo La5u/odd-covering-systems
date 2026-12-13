@@ -1,0 +1,508 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\Pcut}{P_{\mathrm{cut}}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\lex}{<_{*}}
+
+\title[Divisibility by seven in odd covering systems]{Every distinct odd covering system has a modulus divisible by $7$}
+\author{Lasu Shin}
+\date{Working draft, 13 December 2026.}
+
+\begin{document}
+\begin{abstract}
+We prove that some modulus in every distinct odd covering system is divisible by $7$. Together with a theorem of Dai, Li, Li and Yi this forces $315$ to divide the least common multiple. The proof couples the costs of classes having the same cofactor after removing powers of $3$ and $5$. A decomposition into product cells reduces the remaining inequalities to a finite certificate checked by integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Can finitely many residue classes of distinct odd moduli greater than $1$ cover $\Z$? This is the Erd\H{o}s--Selfridge problem~\cite{Erdos1995,Balister2024}. It remains open. Write $Q$ for the least common multiple of the moduli of such a cover.
+\begin{theorem}\label{thm:main}
+Every distinct odd covering system satisfies $7\mid Q$.
+\end{theorem}
+Hough and Nielsen~\cite{HoughNielsen2019} proved $3\mid Q$. Successive refinements gave $9\mid Q$ or $15\mid Q$~\cite{BBMST2022}, then $45\mid Q$~\cite[Theorem~1.1]{DLLY}. Gokalp~\cite{GokalpV2} showed that at least one of $315,2025,16875$ divides $Q$. Combining $45\mid Q$ with Theorem~\ref{thm:main} gives the first alternative unconditionally.
+\begin{corollary}\label{cor:315}
+Every distinct odd covering system satisfies $315\mid Q$.
+\end{corollary}
+
+\subsection*{Why the cofactor matters}
+Suppose $7\nmid Q$. Freeze the $3$- and $5$-coordinates at a point missed by every class of modulus $3^i5^j$. On this fibre the other classes must still cover. Several can now have the same modulus $m$ coprime to $30$, but for each pair $(i,j)$ at most one comes from $3^i5^jm$.
+
+The distortion method~\cite{BBMST2022,DLLY} charges a convex cost for this multiplicity. Bounding its successive layers separately lets the same classes spread out to maximize one layer and pile up to maximize another. We price groups of layers under a single placement (Lemma~\ref{lem:conic}). We then place selected $3^i5^j$ classes in stages so the surviving sets in each cell remain products. Separate convexity reduces the weighted cost comparison to their generating points. Section~\ref{sec:verification} describes the certificate, and Appendix~\ref{app:shellcaps} gives the arithmetic.
+
+\section{Distortion and comparison}\label{sec:distortion}
+
+\subsection{Distortion on a fibre}
+Take a finite multiset $\cF$ of classes of moduli $>1$ dividing $N$. Expose the prime-power coordinates of $\Z/N\Z$ in increasing prime order, starting with the empty prefix. Let $\mathcal B_p$ be the union of classes whose largest prime factor is $p$. Given the previous coordinates $x$, let $\alpha=\alpha_p(x)$ be the uniform fraction of the $p$-coordinate in $\mathcal B_p$. Fix $0\le\delta_p\le1/2$ and set
+\begin{equation}\label{eq:distort}
+ c_p=(1-\delta_p)^{-1},\qquad g_p(\alpha)=c_p(\alpha-\delta_p)_+,\qquad
+ \kappa_p(\alpha)=1/(1-\min\{\alpha,\delta_p\}).
+\end{equation}
+Use the distortion of~\cite{BBMST2022,DLLY}. Give $\mathcal B_p$ conditional mass $g_p(\alpha)$ and its complement the rest, uniformly within each nonempty part. Write $\mu_p$ for the resulting prefix law and $\mu_{p^-}$ for its preceding marginal.
+
+\begin{lemma}\label{lem:dist-general}
+The conditional probability of a class modulo $p^e$ in this coordinate is at most $\kappa_p(\alpha)p^{-e}$. If $\cF$ covers, then $\sum_p\mu_p(\mathcal B_p)=\sum_p\E_{\mu_{p^-}}g_p(\alpha_p)\ge1$.
+\end{lemma}
+\begin{proof}
+The density on the covered part is $g_p(\alpha)/\alpha\le1$ when present, and on its complement it is $\kappa_p(\alpha)$ when present. This proves the first assertion. Each extension preserves earlier marginals, so the second follows by the union bound, irrespective of repetitions.
+\end{proof}
+
+\subsection{Convex comparison}
+A function $\Psi:\R_+^n\to\R$ is \emph{increasing} if it is coordinatewise nondecreasing, and \emph{directionally convex} if $\Psi(x+u)-\Psi(x)$ is nondecreasing in $x\in\R_+^n$ for all $u\in\R_+^n$. We use a finite product form of~\cite[Lemma~2.5]{DLLY} (cf.~\cite{Tchen1980}).
+
+\begin{lemma}[Joint compression]\label{lem:compress}
+Let $F$ be increasing and directionally convex, and let $X\times Y$ be a product cell of a finite grid with restricted ambient normalized counting measure. Write $|\cdot|$ for each normalized factor measure. For products $A_k\times B_k$ ($1\le k\le r$) with $|A_k\cap X|\le\alpha_k\le|X|$, $|B_k\cap Y|\le\beta_k\le|Y|$, and vectors $\theta_k\in\R_+^n$,
+\[
+\int_{X\times Y}F\Bigl(\sum_k\theta_k\one_{A_k\times B_k}\Bigr)\le\int_0^{|X|}\!\!\int_0^{|Y|}F\Bigl(\sum_k\theta_k\one\{\xi\le\alpha_k\}\one\{\eta\le\beta_k\}\Bigr)\,d\eta\,d\xi.
+\]
+\end{lemma}
+
+\begin{proof}
+Order $X$. For $i<j$, shift from $j$ to $i$ every $A_k\cap X$ containing $j$ and omitting $i$. At fixed $y\in Y$, splitting loads into shared $u$, $i$-only $v$, and moved $w$ gives $F(u+v)+F(u+w)\le F(u+v+w)+F(u)$ by directional convexity. Each nontrivial shift lowers the sum of occupied indices, ending with every $A_k\cap X$ an initial segment. Repeating in $Y$ preserves the $X$-projections and makes every $B_k\cap Y$ an initial segment. Representing these segments as $[0,|A_k\cap X|]$ and $[0,|B_k\cap Y|]$ and enlarging them to $[0,\alpha_k]$ and $[0,\beta_k]$ increases the integral by monotonicity.
+\end{proof}
+
+Next we recall~\cite[Theorem~2.6, Lemmas~3.1 and~3.2]{DLLY}.
+
+\begin{theorem}[Comparison]\label{thm:compare}
+Let $\mu$ be a probability measure on $\prod_q\Z/q^{b_q}\Z$ such that, given earlier coordinates, each class modulo $q^e$ in coordinate $q$ has probability at most $\gamma_qq^{-e}$ ($1\le\gamma_q\le q$). Let $T_q$ be independent with $\Prob(T_q\ge e)=\gamma_qq^{-e}$ ($e\ge1$), and put $R=\prod_q q^{T_q}$. For residue classes $C_1,\dots,C_r$ of moduli $m_1,\dots,m_r\ge1$ (repetitions allowed, modulus $1$ giving a constant indicator), $\beta_1,\dots,\beta_r\in\R_+^n$, and increasing directionally convex $\Psi:\R_+^n\to\R$,
+\[
+\E_\mu\Psi\Bigl(\sum_k\beta_k\one_{C_k}\Bigr)\le\E\,\Psi\Bigl(\sum_k\beta_k\one\{m_k\mid R\}\Bigr).
+\]
+\end{theorem}
+
+Use~\eqref{eq:distort} also for $\alpha>1$. Given an increasing directionally convex continuation $\Psi$ and weight vectors $A=(A_0,A_1,\dots)$ indexed by $p$-exponents, define
+\begin{equation}\label{eq:SB}
+S_v=\sum_{e\le v}A_e,\qquad B(A)=\sum_{v\ge1}p^{-v}\bigl(\Psi(S_v)-\Psi(S_{v-1})\bigr),\qquad V_\rho(A)=\Psi(A_0)+\rho B(A).
+\end{equation}
+
+\begin{lemma}[Joint comparison]\label{lem:joint}
+For $A=(A_0,\ldots,A_b)\in(\R_+^n)^{b+1}$ extended by zeros, the map
+\begin{equation}\label{eq:joint}
+(\alpha,A)\mapsto g_p(\alpha)+\max\Bigl\{V_{\kappa_p(\alpha)}(A),\ V_{c_p}(A)-\frac{c_p-\kappa_p(\alpha)}{c_p}\Bigr\}
+\end{equation}
+is increasing and directionally convex.
+\end{lemma}
+
+This is~\cite[Lemma~3.2]{DLLY} with clipping $1/c_p$. The two branches in~\eqref{eq:joint} differ by $(c_p-\kappa_p(\alpha))(B(A)-1/c_p)$.
+
+\subsection{The comparison functional}
+Let $\Pcut=4{,}999{,}999$ (prime), $\cP=\{p\text{ prime}:11\le p\le\Pcut\}$, and $\cM$ the set of \emph{cofactors} (integers $m>1$ supported on $\cP$). Set $\delta_p=n_p/(p-1)$ for $p\le131$ and piecewise constant above, each column covering primes past the previous cutoff:
+\begin{center}\small
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+$p$ & $11,13$ & $17$ & $19,23$ & $29,31$ & $37$--$43$ & $47,53$ & $59,61$ & $67$--$83$ & $89$--$103$ & $107$--$113$ & $127,131$\\
+$n_p$ & $3$ & $4$ & $6$ & $8$ & $12$ & $16$ & $18$ & $24$ & $32$ & $36$ & $48$\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$p\le$ & $300$ & $1000$ & $30{,}000$ & $100{,}000$ & $300{,}007$ & $4{,}999{,}999$ & $\infty$\\
+$\delta_p$ & $0.35$ & $0.38$ & $0.40$ & $0.36$ & $0.25$ & $0.18$ & $0.50$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For an exponent cap $b$ and weights $z=(z_m)$ on cofactors with exponents $\le b$, define $\Phi_b^{(p)}$ backward over $\cP$ from $\Phi_b^{(\infty)}=0$: at prime $p$, map weights $z'$ on primes $\ge p$ to $\alpha=\sum_{e\ge1}p^{-e}z'_{p^e}$ and $A_e(m')=z'_{p^em'}$ ($m'>1$, $p\nmid m'$) and apply~\eqref{eq:joint}, so pure powers $p^e$ enter only through $\alpha$. Since $(\alpha,A)$ is nonnegative linear in $z'$, each $\Phi_b^{(p)}$ is increasing, directionally convex, and nondecreasing in $b$~\cite[Section~3.2]{DLLY}. Put $\Phi_b=\Phi_b^{(11)}$, $\Phi^{(p)}(z)=\lim_b\Phi_b^{(p)}(z)\in[0,\infty]$, $\Phi=\Phi^{(11)}$ on $\R_+^{\cM}$ (unbounded inputs can diverge, as for $z_{11^e}=11^e$), and define the \emph{diagonal} $D(z)=\Phi(z\one)$.
+
+\begin{proposition}\label{prop:diag}
+Set $D_\infty=0$. For $p\in\cP$ with successor $p^+$ ($\infty$ if $p=\Pcut$), define
+\begin{equation}\label{eq:diag}
+D_p(z)=g_p\Bigl(\frac z{p-1}\Bigr)+\max\Bigl\{\E D_{p^+}\bigl(z(1+T_\kappa)\bigr),\ \E D_{p^+}\bigl(z(1+T_{c_p})\bigr)-\frac{c_p-\kappa}{c_p}\Bigr\},
+\end{equation}
+where $\kappa=\kappa_p(z/(p-1))$ and $\Prob(T_\rho\ge e)=\rho p^{-e}$ ($e\ge1$). Then $D=D_{11}$ is increasing and convex with $D(0)=0$, $D(z)\le uz$ with $u=\sum_{p\in\cP}\frac{c_p}{p-1}\prod_{q\in\cP,\,q<p}\bigl(1+\frac{c_q}{q-1}\bigr)<\infty$, and $\Phi(z)\le D(\sup_m z_m)<\infty$ for bounded $z$.
+\end{proposition}
+
+\begin{proof}
+Put $D_{p,b}(z)=\Phi_b^{(p)}(z\one)$. On $z\one$, $\alpha_b=z\sum_{e=1}^b p^{-e}$ and $S_v=(v+1)z\one$, so summation by parts in~\eqref{eq:SB} gives $V_\rho=\E D_{p^+,b}(z(1+\min(T_\rho,b)))$. Couple all $T_\rho$ via one uniform variable so $T_\rho$ increases with $\rho$. As $b\to\infty$, $\alpha_b\uparrow z/(p-1)$, so continuity and monotonicity of $\kappa_p$ give $\kappa_p(\alpha_b)\uparrow\kappa$ and $\min(T_{\kappa_p(\alpha_b)},b)\uparrow T_\kappa$ almost surely. Backward induction, monotone convergence, and continuity of $g_p,\kappa_p$ yield $D_{p,b}\uparrow D_p$ obeying~\eqref{eq:diag}, with $D=D_{11}$. Both branches are bounded by $\E D_{p^+}(z(1+T_{c_p}))$, with $g_p(\alpha)\le c_p\alpha$ and $\E(1+T_{c_p})=1+\frac{c_p}{p-1}$, so backward induction gives $D(z)\le uz$. Monotonicity, convexity, $D(0)=0$, and the last claim follow from $\Phi_b$.
+\end{proof}
+
+\subsection{The fibre requirement}
+Suppose a distinct odd covering system has $7\nmid Q$, so $Q\mid 3^a5^bM$ with $a,b\ge5$ and $\gcd(M,210)=1$. Equip $S=\Z/3^a\Z\times\Z/5^b\Z$ with uniform probability measure $ds$ (written $|\cdot|$), and call classes of modulus $3^i5^j$ \emph{smooth}. For $m\mid M$ ($m>1$) and $(i,j)\ne(0,0)$, let $R_{ij,m}\subseteq S$ be the $\{3,5\}$-part of the unique class of modulus $3^i5^jm$ (or $\varnothing$ if absent), and set
+\begin{equation}\label{eq:Z}
+Z_m(s)=1+\sum_{(i,j)\ne(0,0)}\one\{s\in R_{ij,m}\},
+\end{equation}
+with $Z_m\equiv1$ for $m\nmid M$ (the $1$ accounts for modulus $m$).
+
+\begin{proposition}\label{prop:fibre}
+If $s\in S$ lies in no smooth class, then
+\begin{equation}\label{eq:fibre}
+1\le\Phi(Z(s))+\cE(s),\qquad
+\cE(s)=\frac{32}{27}\sum_{q>\Pcut}\E\Bigl(\sum_{e\ge1}\ \sum_{m\mid R_{<q}}q^{-e}Z_{mq^e}(s)\Bigr)^3,
+\end{equation}
+where $q$ runs over primes, $R_{<q}=\prod_{11\le p<q}p^{T_p}$, and $T_p$ are independent with $\Prob(T_p\ge e)=c_pp^{-e}$.
+\end{proposition}
+
+\begin{proof}
+Restricting the non-smooth classes meeting $\{s\}\times\Z/M\Z$ gives a multiset $\cF$ covering $\Z/M\Z$ with at most $Z_m(s)$ classes of each modulus $m>1$. Adjoin an unused coordinate $\Z/p\Z$ for each prime $11\le p\le\max(\Pcut,M)$ missing from $M$. Its law is uniform since $\mathcal B_p=\varnothing$. Ordering primes increasingly, Lemma~\ref{lem:dist-general} gives $\sum_p\mu_p(\mathcal B_p)\ge1$.
+
+For the primes in $\cP$, take an exponent cap $b$ large enough for $M$. Given prefix $x$ before $p$, let $z_n$ count classes consistent with $x$ whose modulus becomes $n>1$ on removing all smaller prime factors. Retain only $n$ supported on the remaining primes of $\cP$. We claim that the conditional expected sum of charges from $p$ through $\Pcut$ is at most $\Phi_b^{(p)}(z)$.
+
+Induct backwards, starting with zero beyond the last stage. The union bound gives $\alpha_p(x)\le\alpha=\sum_{e\ge1}p^{-e}z_{p^e}$, hence charge at most $g_p(\alpha)$. For each $m'>1$ on later primes, its next count sums the indicators of the $p$-parts of $A_e(m')=z_{p^em'}$ classes over $e\ge0$. By Lemma~\ref{lem:dist-general} their conditional probabilities are at most $\kappa_p(\alpha_p(x))p^{-e}\le\kappa_p(\alpha)p^{-e}$ for $e>0$. For $e=0$ the indicators are constant. Applying Theorem~\ref{thm:compare} in this one coordinate, the expected continuation is at most $V_{\kappa_p(\alpha)}(A)$ with $\Psi=\Phi_b^{(p^+)}$. The first branch in~\eqref{eq:joint} therefore suffices. At $11$ the initial counts satisfy $z\le Z(s)$, proving the bound $\Phi(Z(s))$.
+
+For $q>\Pcut$, $\delta_q=\frac12$ and $2(\alpha-\frac12)_+\le\frac{32}{27}\alpha^3$ (peaking at $\alpha=\frac34$). At prefix $x$, $\alpha_q(x)\le\sum_{e\ge1}\sum_{C}q^{-e}\one\{x\in C_{<q}\}$ over classes $C\in\cF$ of modulus $mq^e$ ($m\ge1$ on primes $<q$, including $m=1$) with prefix $C_{<q}$. Theorem~\ref{thm:compare} with $\Psi(u)=\frac{32}{27}u^3$ and $\gamma_p=c_p$ replaces $\one\{x\in C_{<q}\}$ by $\one\{m\mid R_{<q}\}$, and bounding counts by $Z_{mq^e}(s)$ yields the $q$-th term of $\cE(s)$.
+\end{proof}
+
+\section{Filled layers and prices of cofactors}\label{sec:filled}
+
+Order $\cM$ lexicographically by prime exponents in \emph{descending} order: for $m\ne m'$, take the least prime $p$ with $v_p(m)\ne v_p(m')$, and write $m'\lex m$ if $v_p(m')>v_p(m)$ (so exponent $0$ comes last). For $m\in\cM$ and $r\ge1$, define the \emph{filled increment}
+\begin{equation}\label{eq:amr}
+a_{m,r}=\Phi\bigl((r-1)\one+\one_{\{m'\lex m\}}+\one_{\{m\}}\bigr)-\Phi\bigl((r-1)\one+\one_{\{m'\lex m\}}\bigr).
+\end{equation}
+
+\begin{lemma}[Filled layers]\label{lem:filled}
+\begin{enumerate}
+\item[(i)] $0\le a_{m,1}\le a_{m,2}\le\cdots$ for every $m$, and $\sum_m a_{m,r}\le D(r)-D(r-1)$ for every $r\ge1$.
+\item[(ii)] Put $b_{m,2}=a_{m,2}$, $b_{m,s}=a_{m,s}-a_{m,s-1}$ ($s\ge3$), $h_s(z)=(z-s+1)_+$, and $\Lambda_m=\sum_{s\ge2}b_{m,s}h_s$. Then $b_{m,s}\ge0$, each $\Lambda_m$ is increasing and convex with $\Lambda_m(1)=0$, and for every bounded $Z:\cM\to\Z_{\ge1}$ equal to $1$ outside a finite set,
+\begin{equation}\label{eq:filled}
+\Phi(Z)\le D(1)+\sum_{m\in\cM}\Lambda_m(Z_m).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $a_{m,r}^{(b)}$ be~\eqref{eq:amr} for $\Phi_b$ (zero when $m$ has an exponent $>b$) and $D_b(r)=\Phi_b(r\one)$. Both endpoints of~\eqref{eq:amr} are bounded, so $a_{m,r}^{(b)}\to a_{m,r}$ and $D_b(r)\to D(r)$ as $b\to\infty$. (i) Monotonicity gives $a_{m,r}^{(b)}\ge0$, directional convexity gives $a_{m,r}^{(b)}\le a_{m,r+1}^{(b)}$ as the base increases with $r$, and summing in order $\lex$ telescopes to $\sum_m a_{m,r}^{(b)}=D_b(r)-D_b(r-1)$. Passing $b\to\infty$ via Fatou's lemma yields (i). (ii) Part (i) yields $b_{m,s}\ge0$, making $\Lambda_m$ increasing and convex with $\Lambda_m(1)=0$. Fix $b$ above all exponents where $Z_m>1$, and advance from $\one$ to $Z$ layer by layer ($r=2,\dots,\max Z$) in order $\lex$. At step $(m,r)$, the current vector is at most $(r-1)\one+\one_{\{m'\lex m\}}$, so directional convexity bounds the step by $a_{m,r}^{(b)}$, giving $\Phi_b(Z)\le D_b(1)+\sum_m\sum_{r=2}^{Z_m}a_{m,r}^{(b)}$. Letting $b\to\infty$ and applying Abel summation $\sum_{r=2}^z a_{m,r}=\sum_{s=2}^z b_{m,s}(z-s+1)=\Lambda_m(z)$ gives~\eqref{eq:filled}.
+\end{proof}
+
+Because $\lex$ puts larger $p$-exponents first, $a_{m,r}$ obeys a one-dimensional recursion.
+
+\begin{proposition}[Prices]\label{prop:price}
+For $p\in\cP$ set $\eta_p=\lceil\delta_p(p-1)\rceil$, let $B_p(z)$ be $B(A)$ from~\eqref{eq:SB} at $z\one$ with continuation $\Phi^{(p^+)}$, and assume
+\begin{equation}\label{eq:guard}
+B_p(\eta_p)<\frac1{c_p}\qquad(p\in\cP).
+\end{equation}
+For integers $z\ge0$ and $m>1$ supported on primes in $\cP$ at least $p$, let $a_m^{(p)}(z)$ be the increment~\eqref{eq:amr} for $\Phi^{(p)}$ with $r=z+1$ (so $a_{m,r}=a_m^{(11)}(r-1)$). Write $m=p^em'$ with $p\nmid m'$ and $\ell(v)=(p-1)p^{-v-1}$.
+\begin{enumerate}
+\item[(a)] If $e=0$, then with $\kappa=\kappa_p\bigl(\frac{z+1}{p-1}\bigr)$,
+\[
+a_m^{(p)}(z)=\Bigl(1-\frac\kappa p\Bigr)a_{m'}^{(p^+)}(z)+\kappa\sum_{v\ge1}\ell(v)\,a_{m'}^{(p^+)}\bigl((v+1)z+v\bigr).
+\]
+\item[(b)] If $e\ge1$ and $m'>1$, then with $\kappa=\kappa_p\bigl(\frac{z+p^{-e}}{p-1}\bigr)$,
+\[
+a_m^{(p)}(z)=\kappa\sum_{v\ge e}\ell(v)\,a_{m'}^{(p^+)}\bigl((v+1)z+v-e\bigr).
+\]
+\item[(c)] If $m=p^e$, then with $\alpha_0=\frac{z+p^{-e}}{p-1}$, $\alpha_1=\alpha_0+p^{-e}$, and $n_v=(v+1)z+(v-e+1)_+$,
+\[
+a_m^{(p)}(z)=g_p(\alpha_1)-g_p(\alpha_0)+\bigl(\kappa_p(\alpha_1)-\kappa_p(\alpha_0)\bigr)\sum_{v\ge1}p^{-v}\bigl(D_{p^+}(n_v)-D_{p^+}(n_{v-1})\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At any vector bounded by $M\one$, $\Phi_b^{(p^+)}(S_v)\to\Phi^{(p^+)}(S_v)$ for fixed $v$ ($b\ge v$), with $0\le\Phi_b^{(p^+)}(S_v)-\Phi_b^{(p^+)}(S_{v-1})\le D_{p^+}((v+1)M)\le u(v+1)M$ by Proposition~\ref{prop:diag}. Extending $B(A)$ by zeros past $b$, dominated convergence against $p^{-v}$ and continuity of $g_p,\kappa_p$ at $\alpha_b\to\alpha$ pass~\eqref{eq:joint} to the limit with continuation $\Phi^{(p^+)}$.
+
+Both endpoints of~\eqref{eq:amr} lie in $[z\one,(z+1)\one]$ with $z\in\Z_{\ge0}$. If $z+1\le\eta_p$, then $A_v\le\eta_p\one$ and $S_{v-1}\le v\eta_p\one$, so monotonicity and directional convexity of $\Phi^{(p^+)}$ give $B(A)\le B_p(\eta_p)<1/c_p$ by~\eqref{eq:guard}. If $z\ge\eta_p$, then $\alpha\ge\frac{z}{p-1}\ge\delta_p$ and $\kappa_p(\alpha)=c_p$. Since $z,\eta_p\in\Z_{\ge0}$, $(c_p-\kappa_p(\alpha))(B(A)-1/c_p)\le0$ in all cases, so the first branch $g_p(\alpha)+V_{\kappa_p(\alpha)}(A)$ attains the maximum. Summation by parts (since $\Phi^{(p^+)}(S_v)=O(v)$) gives $V_\rho(A)=(1-\frac\rho p)\Phi^{(p^+)}(S_0)+\rho\sum_{v\ge1}\ell(v)\Phi^{(p^+)}(S_v)$.
+
+At $z\one+\one_{\{n\lex m\}}$, each $n=p^{e'}m''$ ($p\nmid m''$) has weight $z+1$ for $e'>e$, $z$ for $e'<e$, and $z+\one_{\{m''\lex m'\}}$ for $e'=e$ ($m''=1$ last). Thus $\alpha=\frac{z+1}{p-1}$ for $e=0$ and $\alpha=\frac{z+p^{-e}}{p-1}$ for $e\ge1$. In (a) and (b), raising $m$ keeps $\alpha$ fixed and shifts $S_v$ by $\one_{\{m'\}}$ precisely for $v\ge e$, from base $((v+1)z+v-e)\one+\one_{\{m''\lex m'\}}$. Substituting into $V_\kappa(A)$ yields (a) and (b). In (c), $m=p^e$ moves $\alpha$ from $\alpha_0$ to $\alpha_1$ with $A$ fixed. Since $m''\lex1$ for every $m''>1$, $S_v=n_v\one$ and $\Phi^{(p^+)}(S_v)=D_{p^+}(n_v)$, so subtracting cancels $\Phi^{(p^+)}(A_0)$ and gives (c).
+\end{proof}
+
+\section{Conic coupling}\label{sec:conic}
+
+To charge all layers of a cofactor under a single placement, group them into integer rays. Let $\cC$ be an increasing, positively homogeneous, subadditive functional on increasing convex functions $\varphi\ge0$ on $\{1,\dots,99\}$. A \emph{ray} is a vector $\rho=(\rho_s)_{2\le s\le99}\in\Z_{\ge0}^{98}$ with payoff $h_\rho=\sum_{s=2}^{99}\rho_s h_s$. Fix caps
+\begin{equation}\label{eq:caps}
+H_s\ge\cC(h_s)\quad(2\le s\le99),\qquad H_2\ge H_3\ge\dots\ge H_{99}\ge H_{100}=0.
+\end{equation}
+Call $\sigma\ge0$ an \emph{admissible saving} for $\rho$ if $\cC(h_\rho)\le\sum_s\rho_s H_s-\sigma$.
+
+\begin{lemma}[Conic coupling]\label{lem:conic}
+Let rays $\rho_1,\dots,\rho_J$ have admissible savings $\sigma_1,\dots,\sigma_J$, and let $\lambda_{m,j}\ge0$ ($m\in\cM$, finitely many nonzero) satisfy
+\begin{equation}\label{eq:ledger}
+\sum_{j=1}^J\lambda_{m,j}\,\rho_{j,s}\le b_{m,s}\qquad(m\in\cM,\ 2\le s\le99).
+\end{equation}
+Then, with $\lambda_j=\sum_m\lambda_{m,j}$,
+\begin{equation}\label{eq:conic}
+\sum_{m\in\cM}\cC(\Lambda_m)\le\sum_{r=2}^{99}\bigl(D(r)-D(r-1)\bigr)(H_r-H_{r+1})-\sum_{j=1}^J\lambda_j\sigma_j.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On $\{1,\dots,99\}$, $h_s=0$ for $s>99$, so $\Lambda_m=\sum_j\lambda_{m,j}h_{\rho_j}+\sum_{s=2}^{99}d_{m,s}h_s$ with $d_{m,s}=b_{m,s}-\sum_j\lambda_{m,j}\rho_{j,s}\ge0$. Subadditivity, positive homogeneity,~\eqref{eq:caps}, and admissibility of $\sigma_j$ give
+\[
+\cC(\Lambda_m)\le\sum_j\lambda_{m,j}\Bigl(\sum_s\rho_{j,s}H_s-\sigma_j\Bigr)+\sum_s d_{m,s}H_s=\sum_{s=2}^{99}b_{m,s}H_s-\sum_j\lambda_{m,j}\sigma_j.
+\]
+Since $H_{100}=0$, Abel summation gives $\sum_{s=2}^{99}b_{m,s}H_s=\sum_{r=2}^{99}a_{m,r}(H_r-H_{r+1})$. Summing over $m\in\cM$ (finitely many $\lambda_{m,j}$ are nonzero) and applying $H_r\ge H_{r+1}$ and Lemma~\ref{lem:filled}(i) yields~\eqref{eq:conic}.
+\end{proof}
+
+We check~\eqref{eq:ledger} separately for each $m$, since cofactors may use different placements. We fix $J=95$ rays. Omitting a ray at a test point sets $\sigma_j=0$, which is admissible by subadditivity and~\eqref{eq:caps} ($\cC(h_{\rho_j})\le\sum_s\rho_{j,s}\cC(h_s)\le\sum_s\rho_{j,s}H_s$), leaving uncoupled layers to the diagonal sum. Nonzero amplitudes $\lambda_{m,j}$ are supported on the set $\cM_0$ of $309{,}593$ cofactors with largest prime factor $P^+(m)\le1999$ obeying (each column applying above the previous cutoff)
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$P^+(m)\le$ & $47$ & $97$ & $151$ & $251$ & $503$ & $1103$ & $1999$\\
+$m\le$ & $10^{11}$ & $10^9$ & $10^8$ & $2\cdot10^7$ & $4\cdot10^6$ & $350{,}000$ & $160{,}000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+using lower bounds on $b_{m,s}$ from Proposition~\ref{prop:price}.
+
+\section{Peeling the smooth classes}\label{sec:peeling}
+
+\subsection{Cells, marks and budgets}
+Delete the smooth classes of moduli $3,9,5$ from $S$, replacing any absent or redundant class by an arbitrary remaining class of the same modulus. This leaves $2$ classes modulo $3$ (\emph{branches}) with $2$ and $3$ classes modulo $9$ (\emph{rows}), and $4$ classes modulo $5$ (\emph{columns}). Splitting each row into $3$ classes modulo $27$ (\emph{subrows}) yields $15\times4=60$ \emph{cells} $t=(u,c)$ of size $\frac1{27}\times\frac15$ in $20$ row-column \emph{blocks}, of total measure $\frac49$. Weights $w=(w_t)\in[0,1]^{60}$ are constant on blocks.
+
+Reserve $15,25,27,75$ as marks. Of the other smooth moduli, the $3^i$ ($i\ge4$) remove width at most $1/54$, and $5^j$ and $3\cdot5^j$ ($j\ge3$) each remove height at most $1/100$ globally and within one branch respectively. The mixed moduli $3^i5^j$ ($i\ge2,j\ge1$) have reciprocal sum $1/24$. Peeling nine \emph{marks} in four stages accounts for every smooth modulus $3^i5^j>1$ once and leaves \emph{mixed budget} $D_k$:
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+stage $k$ & marks added & mixed budget $D_k$\\
+\midrule
+$0$ & $15,\ 45,\ 25,\ 27,\ 75$ & $\frac1{24}-\frac1{45}=\frac7{360}$\\[1mm]
+$1$ & $135,\ 225$ & $\frac7{360}-\frac1{135}-\frac1{225}=\frac{41}{5400}$\\[1mm]
+$2$ & $405$ & $\frac{41}{5400}-\frac1{405}=\frac{83}{16200}$\\[1mm]
+$3$ & $675$ & $\frac{83}{16200}-\frac1{675}=\frac{59}{16200}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call a residue modulo $25$ in a column an \emph{atom}. Discarding extra points, we retain a product inside each cell avoiding prior marks, with global subrow and column coordinates.
+
+\begin{lemma}[Padding the marks]\label{lem:padding}
+Each mark may be required to meet the retained cellwise product, with $25,75,225,675$ modelled by fresh column atoms. Only surviving atom counts per cell enter the model, so physical atom identities may vary across cells.
+\end{lemma}
+
+\begin{proof}
+The nine marks have reciprocal sum $\frac{79}{405}<\frac49$, leaving a live point at every step. Delete prescribed whole cells for $15,45,27,135$ and one child modulo $81$ for $405$ (all three children survive beforehand), substituting any live deletion of that type if absent or redundant. Each of $25,75,225,675$ targets one column across all subrows, one branch, one row or one subrow respectively. Keep that incidence if it meets the retained set, and pick any live incidence of that type otherwise. In each targeted live cell remove the actual atom if present and any surviving atom otherwise, assigning one fresh model label (five atoms exist for at most four such marks). Induction preserves cellwise products avoiding all physical marks with the model side lengths. Subsequent bounds use only atom counts per cell together with each later class's column and first-coordinate incidence, allowing local padding inside each cell.
+\end{proof}
+
+A \emph{geometry} records model placements up to permutations of rows in branches, subrows in rows, children in subrows, columns, and model atoms in columns.
+
+\begin{lemma}\label{lem:roots}
+Placing $15,45,25,27,75$ gives $2,6,16,48,252$ geometries: $126$ roots put $15$ in the two-row branch, $75$ put $15$ in the three-row branch and $45$ in the two-row branch, and $51$ put both in the three-row branch.
+\end{lemma}
+
+\begin{proof}
+Listing live placements step by step, taking the next unused column atom when needed and the least unused sibling label for each new row, subrow or column, selects one representative per orbit under the stabilizer of prior marks (enumerated in Section~\ref{sec:verification}).
+\end{proof}
+
+\subsection{Product structure}
+
+\begin{lemma}\label{lem:product}
+Fix a stage-$k$ geometry. After deleting the marks, moduli $3^i$ ($i\ge4$), $5^j$ and $3\cdot5^j$ ($j\ge3$), and possibly extra points, every live cell $t=(u,c)$ in branch $\beta$ retains a product $X_t\times Y_t$ with side lengths $x_t=|X_t|=x_t^{\rm nom}-\epsilon_u$ and $y_t=|Y_t|=k_t/25-\pi_c-\pi_{\beta,c}$. Here $x_t^{\rm nom}=2/81$ in the cell cut by $405$ and $1/27$ elsewhere, $k_t$ counts surviving model atoms modulo $25$ in cell $t$, and the nonnegative deficits satisfy $\sum_u\epsilon_u=1/54$ and $\sum_c\pi_c=\sum_{\beta,c}\pi_{\beta,c}=1/100$, supported on live subrows, columns and branch-column pairs.
+\end{lemma}
+
+\begin{proof}
+Sum $3^{-i}$ ($i\ge4$) over pure classes in each live subrow $u$ and assign any slack from $1/54$ to one live subrow to define $\epsilon_u$. Each cell in $u$ loses width at most $\epsilon_u$ (even if a pure class overlaps the child cut by $405$), so $x_t^{\rm nom}\ge2/81>1/54\ge\epsilon_u$ permits local first-coordinate trimming to exact width $x_t^{\rm nom}-\epsilon_u$. Likewise sum $5^{-j}$ ($j\ge3$) for $5^j$ by live column and $3\cdot5^j$ by live branch-column, pad each total to $1/100$ at a live position, and trim locally in the second coordinate using $\pi_c+\pi_{\beta,c}\le1/50<1/25\le k_t/25$. Both trimmings preserve products. To make every length an integral point count, first replace each point of $S$ by a $2\times4$ block of equally weighted copies. Pulling back all classes, $Z_m$ and $\cE$ preserves measures, products and Proposition~\ref{prop:fibre}.
+\end{proof}
+
+\subsection{The master inequality}
+A \emph{placement} $\lambda$ assigns each $(i,j)\ne(0,0)$ a product of classes modulo $3^{\min(i,3)}$ and $5^{\min(j,1)}$ ($t\in\lambda_{ij}$ when it contains cell $t$). Set $N_\lambda(t;\xi,\eta)=1+\#\{(i,j)\ne(0,0):t\in\lambda_{ij},\ \xi\le3^{-i},\ \eta\le5^{-j}\}$ and, for increasing convex $\varphi\ge0$ on $\Z_{\ge1}$,
+\begin{equation}\label{eq:Cinf}
+\cC_\infty(\varphi)=\sup_\lambda\sum_t w_t\int_0^{x_t}\!\!\int_0^{y_t}\varphi\bigl(N_\lambda(t;\xi,\eta)\bigr)\,d\eta\,d\xi.
+\end{equation}
+
+\begin{lemma}[Rearrangement]\label{lem:rearr}
+$\sum_t w_t\int_{X_t\times Y_t}\varphi(Z_m(s))\,ds\le\cC_\infty(\varphi)$ for every $m$.
+\end{lemma}
+
+\begin{proof}
+Take $\lambda$ induced by $R_{ij,m}$ (arbitrary when empty). In cell $t$, $R_{ij,m}=A_{ij}\times B_{ij}$ vanishes for $t\notin\lambda_{ij}$ and otherwise has $|A_{ij}\cap X_t|\le\min\{3^{-i},x_t\}$ and $|B_{ij}\cap Y_t|\le\min\{5^{-j},y_t\}$. Apply Lemma~\ref{lem:compress} per cell with unit vectors and linearly interpolated $F(z)=\varphi(1+z)$, matching the constant $1$ in~\eqref{eq:Z} and $N_\lambda$.
+\end{proof}
+
+Define
+\begin{equation}\label{eq:Estar}
+E_*=\frac{32}{27}\sum_{q>\Pcut}\frac1{(q-1)^3}\prod_{11\le p<q}(1+c_p\theta_p),\qquad\theta_p=\frac{7r^2+12r+6}{r^3},\quad r=p-1.
+\end{equation}
+For fixed $w$ and $\tau>0$, set $\bar w_t=\min(w_t,\tau)$ and define the live mass $L(x,y)=\sum_t\bar w_t x_ty_t-\tau D_k$.
+
+\begin{proposition}[Master inequality]\label{prop:master}
+Suppose $D(1)<1$ and a distinct odd covering system with $7\nmid Q$ induces the products of Lemma~\ref{lem:product}. Then
+\begin{equation}\label{eq:master}
+(1-D(1))\,L(x,y)\le\sum_{m\in\cM}\cC_\infty(\Lambda_m)+E_*\,\cC_\infty(z^3).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $U$ consist of all points of $\bigcup_t X_t\times Y_t$ avoiding the remaining smooth classes. Each remaining mixed modulus $d$ removes measure at most $1/d$ at weight at most $\tau$, so $\int_U\bar w\ge L(x,y)$. On $U$, Proposition~\ref{prop:fibre} and Lemma~\ref{lem:filled} give $1-D(1)\le\sum_m\Lambda_m(Z_m)+\cE$. Integrating against $\bar w$ over $U$, enlarging to $w$ and $\bigcup_t X_t\times Y_t$, and applying Lemmas~\ref{lem:rearr} and~\ref{lem:L3} gives~\eqref{eq:master}.
+\end{proof}
+
+%======================================================================
+\section{The two tails}\label{sec:tails}
+
+\subsection{Primes beyond the cutoff}
+
+\begin{lemma}[Propagation in $L^3$]\label{lem:L3}
+In the setting of Proposition~\ref{prop:master}, $\sum_t w_t\int_{X_t\times Y_t}\cE(s)\,ds\le E_*\,\cC_\infty(z^3)$.
+\end{lemma}
+
+\begin{proof}
+Set $\|f\|^3=\sum_t w_t\int_{X_t\times Y_t}|f|^3\,ds$. For fixed $q>\Pcut$ and $R=R_{<q}$, Minkowski's inequality and Lemma~\ref{lem:rearr} give $\bigl\|\sum_{e\ge1}\sum_{m\mid R}q^{-e}Z_{mq^e}\bigr\|\le\frac{d(R)}{q-1}\cC_\infty(z^3)^{1/3}$, with $d(R)=\prod_{11\le p<q}(1+T_p)$ and no independence needed among $Z_{mq^e}$. Cubing, taking expectations via $\E(1+T_p)^3=1+c_p\sum_{e\ge1}p^{-e}(3e^2+3e+1)=1+c_p\theta_p$, and summing over $q>\Pcut$ yields the bound.
+\end{proof}
+
+\begin{lemma}[Tail beyond $10^7$]\label{lem:dusart}
+For the $n$-th prime $p_n$ and $n_0=\pi(10^7)+1=664{,}580$,
+\[
+\sum_{n\ge n_0}\frac1{(p_n-1)^3}\prod_{n_0\le k<n}(1+2\theta_{p_k})\le\frac1{14^3\,n_0(n_0-1)}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Dusart's bound~\cite{Rosser1939,Dusart1999}, $p_n\ge n(\log n+\log\log n-1)$ for $n\ge2$. For $n\ge n_0$, $e^{13}<(11/4)^{13}<n_0$ gives $\log n>13$ and $\log\log n>\log13>\frac52$, so $r=p_n-1\ge14n+2$. Hence $2\theta_{p_n}\le\frac{14}{r-2}\le\frac1n$, the product is at most $\prod_{n_0\le k<n}\frac{k+1}{k}=\frac{n}{n_0}$, and the sum is at most $\frac1{14^3n_0}\sum_{n\ge n_0}n^{-2}\le\frac1{14^3n_0(n_0-1)}$.
+\end{proof}
+
+Summing primes up to $10^7$ explicitly yields
+\begin{equation}\label{eq:Estarvalue}
+E_*<3.65\cdot10^{-7}.
+\end{equation}
+
+\subsection{Deep residue levels}
+Partition each cell into \emph{shells} $3^{-a-1}<\xi\le3^{-a}$, $5^{-b-1}<\eta\le5^{-b}$ ($a\ge3,b\ge1$), where $N_\lambda\le(a+1)(b+1)$. Let $\cC(\varphi)$ restrict~\eqref{eq:Cinf} to $i\le10,j\le8$ (load at most $99$, obeying Section~\ref{sec:conic}). Let $W_1$ be the maximum sum of $w$ on a subrow, $W_2$ the sum of the maximum weight sums over a column, a branch-column and a block, $W_3=\max_t w_t$, and $W_4=\sum_t w_t$.
+
+\begin{lemma}[Finite depth]\label{lem:depth}
+For $a\ge3,b\ge1$, put $a'=\min(a,10)$, $b'=\min(b,8)$, $G=(a+1)(b+1)$, $C=(a'+1)(b'+1)$, and $\omega(a,b)=(a-a')W_1+(b-b')W_2+((a-2)b-(a'-2)b')W_3$. For nondecreasing $F$, set $\Delta(F)=\sum\frac{8}{3^{a+1}5^{b+1}}\frac{F(G)-F(C)}{G-C}\omega(a,b)$ over $3\le a\le30$, $1\le b\le22$ with $(a,b)\ne(a',b')$. With $\tau_\nu(a,b)=(a+2)^\nu(b+2)^\nu 3^{-a}5^{-b}$ and $u$ from Proposition~\ref{prop:diag},
+\begin{align}
+\sum_m\cC_\infty(\Lambda_m)&\le\sum_m\cC(\Lambda_m)+\Delta(D)+W_4 u\bigl(\tau_1(31,1)+\tau_1(3,23)\bigr),\label{eq:depth1}\\
+\cC_\infty(z^3)&\le\sum_t w_tx_ty_t+\cC(z^3-1)+\Delta(z^3)+W_4\bigl(\tau_3(31,1)+\tau_3(3,23)\bigr).\label{eq:depth3}
+\end{align}
+Moreover, $\cC_\infty(z^3)\le\frac{3795}{128}W_3$.
+\end{lemma}
+
+\begin{proof}
+On a shell with $G>C$ (area at most $8\cdot3^{-a-1}5^{-b-1}$ per cell), the truncated load $n\le C$ and $k\le G-C$ omitted hits satisfy $\varphi(n+k)-\varphi(n)\le k\frac{\varphi(G)-\varphi(C)}{G-C}$ for convex $\varphi$ ($\Lambda_m$ and $z^3$). Summing omitted pairs by target type (subrow, column/branch-column/block, cell) bounds $\sum_t w_t k\le\omega(a,b)$, and Lemma~\ref{lem:filled}(i) gives $\sum_m(\Lambda_m(G)-\Lambda_m(C))\le D(G)-D(C)$.
+
+Shells with $a\ge31$ or $b\ge23$ lie in the union of $\{\xi\le3^{-31},\eta\le5^{-1}\}$ and $\{\xi\le3^{-3},\eta\le5^{-23}\}$. On $\{\xi\le3^{-a},\eta\le5^{-b}\}$, conditional shell indices are $a+G_3,b+G_5$ with independent geometric tails $\Prob(G_p\ge e)=p^{-e}$. Using $\E(t+G_p)^\nu\le(t+1)^\nu$ ($\nu\in\{1,3\}$, $t\ge2,p\ge3$), $\sum_m\Lambda_m(z)\le D(z)\le uz$ (Proposition~\ref{prop:diag}), and $z^3=1+(z^3-1)$ yields~\eqref{eq:depth1}--\eqref{eq:depth3}.
+
+For the final bound, replace $w$ by $W_3$ and truncate $\lambda$ to $i\le A,j\le B$ ($A\ge3,B\ge1$). On $S_{A,B}=\Z/3^A\Z\times\Z/5^B\Z$, pick nested classes $c_i^u\bmod3^i$ ($c_3^u=u$) in each $u\bmod27$ and $d_j^c\bmod5^j$ ($d_1^c=c$) in each $c\bmod5$. Define $K_{ij}\subseteq S_{A,B}$ of modulus $3^i5^j$ taking the $3$-part of $\lambda_{ij}$ for $i\le2$ and $c_i^u$ for $i\ge3$, and the $5$-part of $\lambda_{ij}$ for $j=0$ and $d_j^c$ for $j\ge1$. Represent each residue of each axis by an interval of its normalized length. Within each full cell order these intervals so the nested classes are initial segments of lengths $3^{-i}$ and $5^{-j}$. Then $1+\sum\one_{K_{ij}}$ has the truncated load $N_\lambda$ almost everywhere. Since $x_t\le\frac1{27}$ and $y_t\le\frac15$, Theorem~\ref{thm:compare} under uniform measure ($\gamma_3=\gamma_5=1$) bounds $\sum_t\int_0^{x_t}\!\int_0^{y_t}N_\lambda^3$ by $\int_{S_{A,B}}(1+\sum\one_{K_{ij}})^3\le\E((1+G_3)(1+G_5))^3=\frac{33}{4}\cdot\frac{115}{32}=\frac{3795}{128}$. Letting $A,B\to\infty$ by monotone convergence completes the proof.
+\end{proof}
+
+\subsection{Evaluating the truncated functional}
+In each shell, pairs $(i,j)$ fall into seven types by $(\min(i,3),\min(j,1))$, interchangeable over disjoint positions.
+
+\begin{lemma}[Stacking]\label{lem:pile}
+With all other types fixed, distributing $n$ interchangeable pairs over disjoint positions maximizes a shell's score when all $n$ share one position. If one pair is forced to $h$, the score is at most $\frac1n F_h+\frac{n-1}{n}F_{\max}$, where $F_{h'}$ puts all $n$ pairs at $h'$ and $F_{\max}=\max_{h'}F_{h'}$.
+\end{lemma}
+
+\begin{proof}
+The score $\sum_{h'}f_{h'}(n_{h'})$ is convex on $\sum_{h'}n_{h'}=n$, hence maximized at a vertex. Under $n_h\ge1$ its maximum puts $1$ at $h$ and $n-1$ at some $h'$, the convex combination of the vertices at $h,h'$ with weights $\frac1n,\frac{n-1}{n}$.
+\end{proof}
+
+Applying Lemma~\ref{lem:pile} per relaxed family, holding shared forced targets fixed across shells until after summing, bounds $\cC(\varphi)$. By convexity of $s\mapsto\cC(h_s)$, chords along the lower convex hull of knot upper bounds yield valid caps~\eqref{eq:caps}. The verifier establishes $H_s\ge\cC(h_s)$ ($2\le s\le99$), $\sigma_j\le\sum_s\rho_{j,s}H_s-\cC(h_{\rho_j})$ for every ray $j$, and raw-knot coverage, monotonicity and discrete convexity after slope rounding (Appendix~\ref{app:shellcaps}).
+
+%======================================================================
+\section{Generating points and proof of Theorem~\ref{thm:main}}\label{sec:vertices}
+
+\begin{theorem}[Generating sets]\label{thm:vertices}
+Let $G_X,G_Y$ be finite subsets of real vector spaces and $f:\conv(G_X)\times\conv(G_Y)\to\R$ be separately convex. If $f<0$ on $G_X\times G_Y$, then $f<0$ on $\conv(G_X)\times\conv(G_Y)$.
+\end{theorem}
+
+\begin{proof}
+For convex combinations $\xi=\sum_i\mu_i\xi_i$ and $\eta=\sum_j\nu_j\eta_j$, separate convexity gives $f(\xi,\eta)\le\sum_{i,j}\mu_i\nu_j f(\xi_i,\eta_j)<0$.
+\end{proof}
+
+\subsection{The charts}
+Measure width deficits in units of $1/162$, with $e_i$ the unit vector at live subrow $i$. Before $405$, deficits form the simplex generated by $3e_i$. After $405$ (subrow $u$), split it at $\epsilon_u=2$ into $\mathcal X'$ ($\epsilon_u\le2$) and $\mathcal X''$ ($\epsilon_u\ge2$), including the boundary in both, generated by
+\[
+\mathcal X':\ \{3e_i,2e_u+e_i:i\ne u\},\qquad
+\mathcal X'':\ \{2e_u+e_i:i\ne u\}\cup\{3e_u\}.
+\]
+Only $27$ deletes a whole subrow, so other live subrows exist. Fixing $\epsilon_u=k$ leaves $3-k$ units generated by $ke_u+(3-k)e_i$ ($i\ne u$), affine in $k$, so endpoints $k\in\{0,2\}$ and $k\in\{2,3\}$ suffice. Height generators independently place $1/100$ on one live column and $1/100$ on one live branch-column. Each product of a width piece with the height simplices is a \emph{chart}, giving side-vector sets $G_X,G_Y$.
+
+\begin{remark}[Generators used by the verifier]\label{rem:fineverts}
+The verifier uses these lists. Permuting subrows within a row (moving all four cells together) preserves target families, weights and live mass, so one representative per orbit suffices.
+\end{remark}
+
+\begin{lemma}\label{lem:sepconvex}
+On each chart, $\cC_\infty(\varphi)$ is separately convex in the coordinate parameters (whenever finite), and $L$ in~\eqref{eq:master} is separately affine.
+\end{lemma}
+
+\begin{proof}
+$L$ is separately affine since $\tau D_k$ is constant. For fixed $\lambda$,~\eqref{eq:Cinf} is separately affine in $x_t$ and $y_t$ whenever neither crosses a power of $3$ or $5$. On a chart, uncut $x_t\in[\frac1{54},\frac1{27}]$ stays above $\frac1{81}$, cut $x_t=\frac{4-\epsilon_u}{162}$ lies in $[\frac1{81},\frac2{81}]$ on $\mathcal X'$ and $[\frac1{162},\frac1{81}]$ on $\mathcal X''$ ($\frac1{162}>\frac1{243}$), and $y_t\in[\frac{k_t}{25}-\frac1{50},\frac{k_t}{25}]$ lies in $[\frac1{50},\frac1{25}]$ ($k_t=1$) or $[\frac3{50},\frac15]$ ($k_t\ge2$), with $\frac1{50}>\frac1{125}$. Taking $\sup_\lambda$ yields separate convexity.
+\end{proof}
+
+\begin{corollary}\label{cor:points}
+Fix $(w,\tau)$ on a chart with generating sets $G_X,G_Y$. If
+\begin{equation}\label{eq:point}
+\sum_{m\in\cM}\cC_\infty(\Lambda_m)+E_*\,\cC_\infty(z^3)<(1-D(1))\,L
+\end{equation}
+holds on $G_X\times G_Y$, then~\eqref{eq:point} holds on the whole chart.
+\end{corollary}
+
+\begin{proof}
+Both sides are finite by Lemmas~\ref{lem:depth} and~\ref{lem:conic} (take $H_s=\cC(h_s)$ and $\sigma_j=0$). Apply Theorem~\ref{thm:vertices} to their separately convex difference (Lemma~\ref{lem:sepconvex}).
+\end{proof}
+
+At each generator, Lemmas~\ref{lem:conic}, \ref{lem:depth} and~\ref{lem:pile} give~\eqref{eq:point} once
+\begin{multline}\label{eq:test}
+\sum_{r=2}^{99}\bigl(D(r)-D(r-1)\bigr)(H_r-H_{r+1})-\sum_{j=1}^{J}\lambda_j\sigma_j+\Delta(D)+W_4u\bigl(\tau_1(31,1)+\tau_1(3,23)\bigr)\\
+{}+E_*K<(1-D(1))\,L
+\end{multline}
+holds for valid caps $H_s$, savings $\sigma_j$, and $K$ the minimum of $\frac{3795}{128}W_3$ and an upper bound for the right side of~\eqref{eq:depth3}.
+
+\subsection{The finite certificate and proof of Theorem~\ref{thm:main}}
+A \emph{certificate} is a forest rooted at the $252$ stage-$0$ charts of Lemma~\ref{lem:roots}. Each stage-$k$ chart stops as a \emph{leaf} carrying $(w,\tau)$ or ($k\le2$) branches to all stage-$(k+1)$ extensions up to equivalence, including both $405$ sections at stage $2$ and keeping the section at stage $3$.
+
+\begin{proposition}\label{prop:finite}
+\begin{enumerate}
+\item[(a)] Condition~\eqref{eq:guard} holds for all $348{,}509$ primes of $\cP$, $D(1)<0.0076$, and~\eqref{eq:Estarvalue} holds.
+\item[(b)] There exist $95$ rays and amplitudes $\lambda_{m,j}\ge0$ on the $309{,}593$ cofactors of $\cM_0$ obeying~\eqref{eq:ledger}.
+\item[(c)] There exists a certificate with $1{,}698$ charts and $1{,}654$ leaves. At every leaf,~\eqref{eq:test} holds on $G_X\times G_Y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $7\nmid Q$. Apply the initial deletions of Section~\ref{sec:peeling}, replacing absent or redundant classes arbitrarily within the same moduli, which preserves the cover on surviving fibres. Follow the certificate from the matching root via Lemma~\ref{lem:padding} through at most three extensions to a leaf. Lemma~\ref{lem:product} puts the side lengths in that leaf's chart (in the matching $405$ section when $k\ge2$). By Proposition~\ref{prop:finite},~\eqref{eq:test} gives~\eqref{eq:point} on $G_X\times G_Y$, and Corollary~\ref{cor:points} extends it to the chart, contradicting Proposition~\ref{prop:master}. Thus $7\mid Q$.
+\end{proof}
+
+\section{Verifying the certificate}\label{sec:verification}
+Proposition~\ref{prop:finite} is a finite computation. Run \texttt{./verify.sh} in the accompanying archive. The README gives the input hashes. The verifier rounds outwards in integer arithmetic. The first two checks establish (a) and (b), the last two establish (c).
+\begin{description}
+\item[(P1)] Sieve to $10^7$, check $\pi(10^7)=664{,}579$ and bound $E_*$ by Lemma~\ref{lem:dusart} and the finite recursion. Enclose~\eqref{eq:diag} to bound $u$, check $D(1)<0.0076$ and verify~\eqref{eq:guard} at all $348{,}509$ primes.
+\item[(P2)] Check that positive ray entries are integers at most $4096$. Verify~\eqref{eq:ledger} for the $95$ rays at each of $309{,}593$ cofactors using $\underline b_{m,2}=\underline a_{m,2}$ and $\underline b_{m,s}=(\underline a_{m,s}-\overline a_{m,s-1})_+$ for $s\ge3$, with price intervals from Proposition~\ref{prop:price}.
+\item[(P3)] Starting from the empty placement, enumerate effective extensions (Lemma~\ref{lem:roots}) until reaching a listed leaf. Visit both sections at $405$ and preserve the section at $675$. Every branch must stop and every leaf occur exactly once.
+\item[(P4)] For each leaf regenerate the products, check counts, breakpoints and $L>0$, then test~\eqref{eq:test} using Appendix~\ref{app:shellcaps}. A containing rectangle may bound the charge, always with the member's own live mass.
+\end{description}
+
+With $H_{100}=H_{101}=0$, summation by parts makes the test $\mathcal N<L$, where
+\begin{multline}\label{eq:numerator}
+\mathcal N=D(1)(L-H_2+H_3)+\sum_{s=2}^{99}D(s)(H_s-2H_{s+1}+H_{s+2})-\sum_j\lambda_j\sigma_j\\
+{}+\Delta(D)+W_4u\bigl(\tau_1(31,1)+\tau_1(3,23)\bigr)+E_*K.
+\end{multline}
+Use upper bounds for tails and diagonal values and lower bounds for savings. If $L-H_2+H_3<0$, use the lower bound for $D(1)$. All second differences are nonnegative. The largest resulting upper bound for $\mathcal N/L$ at each leaf must equal the recorded fraction exactly and be strictly below one.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Branching nodes and leaves & $44$ and $1{,}654$\\
+Leaves by stage & $244,\ 743,\ 364,\ 303$\\
+Product representatives & $322{,}532$\\
+Leaves using $64$ and $95$ rays & $1{,}647$ and $7$\\
+Largest ratio (leaf $1526$) & $\frac{85169285284460138636003707}{85169302084993941504000000}$\\
+\bottomrule
+\end{tabular}
+\caption{Replay of~\eqref{eq:numerator}. The gap exceeds $1.9726\cdot10^{-7}$.}\label{tab:summary}
+\end{table}
+
+\paragraph{Finding weights.}
+To search, clip $w$ at $\tau$ and divide both by $\tau$. Clipping leaves $L$ unchanged and can only decrease the true caps. Homogeneity then gives threshold one. Replay the original integers since rounding need not respect scaling.
+
+Try giving each live block the same nominal mass. On leaf $2$ count the surviving subrow--atom pairs $A$ per block after five marks. Give empty blocks zero and the others $\min(10000,\lfloor97500/A\rfloor)$. For $A=15,12,10$ this gives $6500,8125,9750$. With $\tau=9750$ this is witness $2$ of the $587$ stored pairs. See \texttt{find.py} for this rule and the accompanying README for the data layout and replay commands.
+
+\appendix
+\section{Scalar bounds and arithmetic}\label{app:shellcaps}
+\input{shellcaps_spec}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

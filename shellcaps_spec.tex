@@ -1,0 +1,117 @@
+\subsection{Grid units and truncated loads}
+This appendix specifies the constant enclosures in~(P1), the cofactor enclosures in~(P2) and the scalar test in~(P4), which uses the ledger of~(P2) and the tree of~(P3). All divisions are rational unless a rounding direction is stated.
+
+Use grid lengths $N_X=2\cdot3^{10}$, $N_Y=4\cdot5^8$, area $A=N_XN_Y$ and price scale $P=2^{44}$. Measure cell side lengths $x_t,y_t$ in grid units, normalizing dead cells to $(0,0)$. Index cells by $t=4u+c$ ($0\le u<15$, $0\le c<4$), with row $R=\lfloor u/3\rfloor$, branch $\beta=\one_{\{u\ge6\}}$, strip $\sigma=4\beta+c$ and block $G=4R+c$. Weights $0\le w_t=w_G\le10^4$ are integers and $\tau$ is a positive weight. Dividing all weights and $\tau$ by $10^4$ recovers Section~\ref{sec:peeling} by homogeneity. Require positive live mass
+\[
+ L=\sum_t x_ty_t\min(w_t,\tau)-\tau A D_k>0,\qquad
+ (D_0,D_1,D_2,D_3)=\Bigl(\frac{7}{360},\frac{41}{5400},\frac{83}{16200},\frac{59}{16200}\Bigr).
+\]
+Multiplying all prices and ray amplitudes by $P$ compares~\eqref{eq:numerator} against $PL$. Since $H_r-H_{r+1}$ contributes $-(H_2-H_3)$ to $D(1)$ and $H_s-2H_{s+1}+H_{s+2}$ to $D(s)$ for $s\ge2$, the endpoint signs of Section~\ref{sec:verification} follow.
+
+Set $X_i=N_X/3^i$ ($0\le i\le10$), $Y_j=N_Y/5^j$ ($0\le j\le8$) and $X_{11}=Y_9=0$ to include the innermost intervals. For $3\le a\le10$ and $1\le b\le8$, the last row below counts the targets active on shell $(a,b)$. Each retained pair $(i,j)\ne(0,0)$ ($i\le10$, $j\le8$) independently chooses a target $\lambda_{ij}$ (viewed as its set of cells). In shell $(a,b)$, active pairs ($i\le a$, $j\le b$) fall into seven types by $(\min(i,3),\min(j,1))$:
+\[
+\begin{array}{c|ccccccc}
+(\min(i,3),\min(j,1))&(1,0)&(2,0)&(3,0)&(0,1)&(1,1)&(2,1)&(3,1)\\
+\text{target}&\beta&R&u&c&\sigma&G&t\\
+\text{count}&1&1&a-2&b&b&b&(a-2)b
+\end{array}
+\]
+The shell mass and load are
+\begin{align*}
+ m_t(a,b)&=w_t\bigl(\min(x_t,X_a)-\min(x_t,X_{a+1})\bigr)\bigl(\min(y_t,Y_b)-\min(y_t,Y_{b+1})\bigr),\\
+ N_\lambda(t;a,b)&=1+\#\{(i,j):i\le a,\ j\le b,\ t\in\lambda_{ij}\}\le(a+1)(b+1)\le99.
+\end{align*}
+Shell masses sum to $w_tx_ty_t$ in each cell, giving $\cC(g)=\max_\lambda\sum_{a,b}\sum_t m_t(a,b)g(N_\lambda(t;a,b))$ in grid units. The payoffs $h_s$, $h_\rho$ (integral rays) and $z^3-1$ are nonnegative, nondecreasing, convex and integer-valued on $\{1,\dots,99\}$, so every shell score is integral. For $h_2(z)=z-1$, linearity separates pairs into
+\[
+ \cC(h_2)=\sum_{(i,j)\ne(0,0)}\max_K\sum_{t\in K}w_t\min(x_t,X_i)\min(y_t,Y_j),
+\]
+where $K$ ranges over targets of pair $(i,j)$.
+
+\subsection{The shell relaxation}\label{app:relax}
+Fix a shell and background loads $z_t$. Extending $g$ piecewise linearly makes the score $\sum_h\sum_{t\in h}m_t g(z_t+p_h)$ of $n$ interchangeable pairs of one type convex in $p\in n\Delta$ ($\Delta$ the probability simplex), hence maximized at one pile $ne_h$ by Lemma~\ref{lem:pile}. Iterating piles every free family in the shell. For two families of sizes $n,b$ with one prescribed member at $r,s$, let $V(r,s)$ be the optimum with both families piled at $r,s$ and write $*$ for maximizing over an argument. Optimizing remaining choices gives a maximum of convex functions on $(e_r+(n-1)\Delta)\times(e_s+(b-1)\Delta)$. At any product vertex $(e_r+(n-1)e_{r'},e_s+(b-1)e_{s'})$, decomposing each factor into piles with weights $(1/n,1-1/n)$ and $(1/b,1-1/b)$ bounds the integral shell score by
+\[
+ \left\lfloor\frac{V(r,s)+(b-1)V(r,*)+(n-1)V(*,s)+(n-1)(b-1)V(*,*)}{nb}\right\rfloor.
+\]
+One prescribed family of size $n$ at $r$ similarly yields $\lfloor(V(r)+(n-1)V(*))/n\rfloor$. Taking the floor preserves validity because shell scores are integral.
+
+Name the shared targets $(d,R_0,c_1,s_1,r,c_2,s_2)=(\lambda_{10},\lambda_{20},\lambda_{01},\lambda_{11},\lambda_{30},\lambda_{02},\lambda_{12})$, where each two-digit subscript gives the pair indices. Always fix $d,R_0,c_1$ and fix others where stated. Counting only labels present in shell $(a,b)$, set free subrow, column and strip pile sizes
+\[
+ n_r=a-2-[\lambda_{30}\text{ fixed}],\quad
+ n_c=b-1-[\lambda_{02}\text{ fixed}],\quad
+ n_s=b-[\lambda_{11}\text{ fixed}]-[\lambda_{12}\text{ fixed}],
+\]
+and let $z_t$ be $1$ plus fixed hits and hits from these three piles at $t$. Remaining coarse (block) and fine (cell) piles have sizes $b$ and $F=(a-2)b$. Setting
+\begin{align*}
+ B&=\sum_t m_tg(z_t),&
+ C_G&=\sum_{t\in G}m_t\bigl(g(z_t+b)-g(z_t)\bigr),\\
+ I_G&=\max_{t\in G}m_t\bigl(g(z_t+F)-g(z_t)\bigr),&
+ J_G&=\max_{t\in G}m_t\bigl(g(z_t+b+F)-g(z_t+b)\bigr)
+\end{align*}
+yields the exact coarse-fine optimum $U=B+\max\{\max_k(C_k+J_k),\,\max_{k\ne G}(C_k+I_G)\}$, co-locating both piles in one block or placing them in distinct blocks (requiring only the two largest entries with distinct indices from each list). Write $W_q[k]$ for this optimum with coarse block fixed at $k$ and fine cell restricted to branch $q$ ($q=*$ unrestricted), and set $U_q=\max_k W_q[k]$. Shells with zero mass or $g((a+1)(b+1))=0$ contribute $0$.
+
+Partition the shells into three groups.
+\begin{enumerate}
+\item \emph{Remote shells} ($b\ge3$, or $b=2$ with $a\ge6$): fix $d,R_0,c_1$. Let $V_{ab}(r,s)$ be $U$ with subrow pile at $r$ and strip pile at $s$, maximized over the column pile. Apply the two-family floor bound with $n=a-2$ at $(r,s_1)$ in each shell and sum to form $\mathrm{REM}(r,s_1)$, preserving prescribed $\lambda_{30}=r$ and $\lambda_{11}=s_1$.
+\item \emph{Height index one} ($b=1$, $3\le a\le10$): also fix $s_1$, share coarse block $k=\lambda_{21}$ across these shells, and let $q$ be the branch of $\lambda_{31}$. For $5\le a\le10$, let $W_a(r,k)$ be $W_*[k]$ with subrow pile at $r$ and set
+\[
+ \mathrm{DEEP}(r,k)=\sum_{a=5}^{10}\left\lfloor\frac{W_a(r,k)+(a-3)\max_{r'}W_a(r',k)}{a-2}\right\rfloor.
+\]
+Let $A_{3,q}(r,k)$ be $W_q[k]$ at $(3,1)$ with subrow target $r$, and let $A_{4,q}(r,k)$ be the maximum of $W_q[k]$ at $(4,1)$ over $\lambda_{40}$ with $\lambda_{30}=r$ fixed (where $\lambda_{31}$ prescribes one of two fine members). Suppressing $(r,k)$ on the right, define
+\[
+ B_q(r)=\max_k\left\{A_{3,q}+\mathrm{DEEP}(r,k)+\left\lfloor\frac{A_{4,q}+\max_{q'}A_{4,q'}}{2}\right\rfloor\right\}.
+\]
+\item \emph{Remaining three shells} ($(3,2),(4,2),(5,2)$): also fix $s_1,c_2,s_2$. For $a\in\{4,5\}$ at $(a,2)$, let $U_a(r)$ be $U$ with subrow pile at $r$ and put $T_a(r)=\lfloor(U_a(r)+(a-3)\max_{r'}U_a(r'))/(a-2)\rfloor$. At $(3,2)$, let $U_{3,q}(r)$ be $U_q$ with sole subrow target $r$ (again $\lambda_{31}$ prescribes one of two fine members). Define
+\begin{align*}
+ \mathrm{NEAR}(r,s_1)&=\max_{c_2,s_2,q}\left\{B_q(r)+T_4(r)+T_5(r)+\left\lfloor\frac{U_{3,q}(r)+\max_{q'}U_{3,q'}(r)}{2}\right\rfloor\right\},\\
+ S(g)&=\max_{d,R_0,c_1,s_1,r}\bigl\{\mathrm{REM}(r,s_1)+\mathrm{NEAR}(r,s_1)\bigr\}.
+\end{align*}
+When all three $(a,2)$ shells vanish, $\mathrm{NEAR}(r,s_1)$ reduces to $\max_q B_q(r)$.
+\end{enumerate}
+
+\begin{lemma}
+For every payoff $g$ above, $S(g)\ge\cC(g)$.
+\end{lemma}
+\begin{proof}
+A target disjoint from all retained cells adds no hits and may be moved to a surviving target of the same type by monotonicity of $g$. Take a maximizing placement and instantiate every shared variable ($d,R_0,c_1,s_1,r,k,q,c_2,s_2$) at its actual targets. Within each shell, piling free families and applying the prescribed-member bounds dominates the placement's contribution, and maximizing over cells in branch $q$ includes the actual cell of $\lambda_{31}$. Since $r,s_1$ are shared throughout, $k$ across $b=1$, $q$ across $(3,1),(4,1),(3,2)$, and $c_2,s_2$ across $(3,2),(4,2),(5,2)$, maximizing each shared choice after summing the terms that depend on it dominates $\cC(g)$.
+\end{proof}
+
+\paragraph{Common-cell refinement.}
+For a sharper scalar bound, retain the actual cell $t\in q$ of $\lambda_{31}$ throughout $b=1$. Fix $d,R_0,c_1,s_1,r,k$ and let $z_i$ be $1$ plus the number of these six targets covering cell $i$. Here $[P]$ denotes the indicator of $P$. At $a=3$ put $P_3(t)=\sum_i m_i(3,1)g(z_i+[i=t])$. For $4\le a\le10$, set $n=a-3$, $m_i=m_i(a,1)$, $x'_i=z_i+n[i\in v]$ for a free subrow $v$, and $D_i(h)=m_i(g(x'_i+h)-g(x'_i))$. Then
+\[
+ P_a(t)=\max_v\left(\sum_i m_i g(x'_i)+\max\bigl\{D_t(n+1),\ D_t(1)+\max_i D_i(n)\bigr\}\right)
+\]
+dominates the shell-$(a,1)$ score. Indeed, $n$ free subrow labels and $n$ free cell labels remain, and by Lemma~\ref{lem:pile} piling each family at a single target ($v$ and some cell $i$) maximizes the score. Placing the cell pile at $t$ yields exact gain $D_t(n+1)$ over $\sum_i m_i g(x'_i)$, and placing it at $i\ne t$ gives additive gain $D_t(1)+D_i(n)$. Allowing $i=t$ in $\max_i D_i(n)$ preserves the bound because convexity of $g$ implies $D_t(1)+D_t(n)\le D_t(n+1)$. For each fixed $k$, take the smaller of the old bracketed expression in $B_q(r)$ and $\max_{t\in q}\sum_{a=3}^{10}P_a(t)$, then maximize over $k$. Both expressions dominate the true score at the actual common cell $t\in q$, even when free piles vary with $a$, and all other shells remain unchanged. For each payoff, one may refine only the $48$ largest original bounds indexed by $(d,R_0,c_1,s_1,r,q)$, skipping any tuple whose original bound does not exceed the largest value already retained and including the largest unprocessed original bound in the final maximum even when the refinement budget is exhausted.
+
+\subsection{Caps, savings and tail arithmetic}
+Evaluate raw caps at knots $2$ through $30$ and $32$, $34$, $37$, $40$, $44$, $48$, $54$, $61$, $69$, $78$, $88$, $99$, $100$. Use $\cC(h_2)$ at $2$, $0$ at $100$ and $S(h_s)$ elsewhere. As a maximum of convex functions, $s\mapsto\cC(h_s)$ is convex, so chords between enclosing knot values and hence their lower convex envelope lie above $\cC(h_s)$. Attaining $0$ at $100$ makes the envelope nonincreasing. Starting at $H_{100}=H_{101}=0$, step left along the hull and round each nonnegative unit-interval drop upward, which only raises caps. Verify that the rounded caps dominate every raw knot value (including knots omitted from the hull), are nonincreasing and are discretely convex.
+
+Number rays from $0$ in file order. An evaluated ray has saving $\sigma_j=(\sum_s\rho_{j,s}H_s-S(h_{\rho_j}))_+$, valid by the lemma above when positive and by subadditivity when zero. Evaluate the first $64$ rays and assign zero savings to the others. If a product fails, evaluate all $95$ rays there. Only leaves $354,473,1027,1596,1599,1607,1618$ use all $95$ rays.
+
+Set $W_1=\max_u\sum_{t\in u}w_t$, $W_2=\max_c\sum_{t\in c}w_t+\max_\sigma\sum_{t\in\sigma}w_t+\max_K 3w_K$, $W_3=\max_K w_K$ and $W_4=\sum_t w_t$, with $K$ ranging over blocks. Omitted pure first-axis pairs target subrows, pairs with $j>8$ and $i\le2$ target columns, strips and blocks, and remaining mixed pairs target cells, yielding $\omega(a,b)$ in Lemma~\ref{lem:depth}. Over the ranges and $G,C$ of Lemma~\ref{lem:depth} (using infinite-ruler shell measures), the finite-depth charge in grid units is bounded by
+\[
+ \sum_{a,b}\frac{8A}{3^{a+1}5^{b+1}}\,\frac{(\overline D(G)-\underline D(C))_+}{G-C}\,\omega(a,b),
+\]
+and the strip charge is $AW_4u\sum_{(a,b)\in I}\tau_1(a,b)$ with $I=\{(31,1),(3,23)\}$. Replacing the diagonal difference by $G^3-C^3$ gives $A\Delta(z^3)$, and the future-prime charge is $E_*$ times
+\[
+ \min\left\{\frac{3795}{128}AW_3,\ \sum_t w_tx_ty_t+S(z^3-1)+A\Delta(z^3)+AW_4\sum_{(a,b)\in I}\tau_3(a,b)\right\}.
+\]
+All tail charges use unscaled prices before multiplication by $P$.
+
+\subsection{Generating points and enclosing rectangles}
+Each cell starts with $3$ children modulo $81$ and $5$ atoms modulo $25$. Marks $27,45,135,15$ delete subrows, blocks, cells and strips respectively, and $405$ removes child $0$ in its cell after relabelling. Marks $25,75,225,675$ remove an atom $v$ in column $\lfloor v/5\rfloor$ across that column, its branch, row or subrow respectively, using fresh atoms and ignoring marks beyond the current stage. Surviving counts times $N_X/81$ and $N_Y/25$ give the nominal lengths.
+
+Generate $G_X,G_Y$ as in Section~\ref{sec:vertices} and check that no ruler breakpoint lies strictly inside any coordinate range. Zero dead cells, sort the three whole subrows within each row as in Remark~\ref{rem:fineverts}, and verify the distinct representative count against the record.
+
+If an enclosing rectangle dominates a member cellwise under a common within-row subrow order, every shell mass weakly increases because $\min(x,X_a)-\min(x,X_{a+1})$ (and likewise in $y$) is nondecreasing. Since payoffs are nonnegative, the enclosing caps, savings and cubic bound apply to the member, tested with its own $L$ throughout (including the $D(1)$ sign test). For groups of more than two products, take coordinatewise maxima on both axes before sorting and discard certified members. If more than two remain, bisect the axis with more distinct indices at its median (widths first on ties) and recurse on both halves. Test groups of size one or two point by point. The recorded ratio is the largest bound assigned to a member when it passes.
+
+\subsection{Enclosing the diagonal and tail constants}
+For (P1) evaluate~\eqref{eq:diag} backwards, rounding values and probabilities outwards at scales $2^{44}$ and $2^{64}$. Take integer nodes through $2048$, then step by $\lfloor x/512\rfloor$ from $x$, stopping at $900001$. Between nodes use the left lower endpoint and upper chord by monotonicity and convexity. Beyond $\max_{q\in\cP,\,q>p}\delta_q(q-1)<900001$ the suffix $F=D_{p^+}$ equals $sz-o$ (empty maximum and initial $s,o$ zero). Prepending $p$ updates the slope to $c_p/(p-1)+s(1+c_p/(p-1))$ and the intercept to $-(o+c_p\delta_p)$. Enclose $s$ and $o$ outwards, using lower slope with upper offset for lower values and upper slope with lower offset for upper values. Since $F$ is convex with $F(0)=0$ and asymptotic slope $s$, we have $F(z)\le sz$.
+
+In $(1-\rho/p)F(z)+\rho\sum_{j\ge2}(p-1)p^{-j}F(jz)$ stop before the first $j$ with $jz$ past the hinge or $p^{j-1}\ge10^{13}$. The tail before multiplication by $\rho$ has mass $p^{1-j}$ and mean index $j+1/(p-1)$. In the affine region evaluate at $z(j+1/(p-1))$. Otherwise bound the conditional expectation below by $F(jz)$ and above by $sz(j+1/(p-1))$. To check~\eqref{eq:guard} at $z=\eta_p$, subtract a lower bound for $F(z)/p$ from an upper bound for the sum over $j\ge2$ (without $\rho$) and require the result to be strictly below $1/c_p$ before each update. Below saturation, $B_p(z)\le B_p(\eta_p)$ by directional convexity, so the first branch of~\eqref{eq:diag} attains the maximum. At saturation the branches agree. For $E_*$, start from Lemma~\ref{lem:dusart} and propagate the third moment backward, rounding up at scale $2^{44}10^{12}$.
+
+\subsection{Enclosing the cofactor prices}
+For (P2) enclose $ma_m^{(p)}(z)$ at scale $2^{52}$, rounding nonnegative multipliers outwards at scale $2^{56}$ and each product outwards. Put $h=\max_{q\le P^+(m)}\eta_q$ over finite recursion primes, where $P^+(m)$ is the largest prime divisor of $m$. For $z\ge h$ this is constant, namely $c_p$ in Proposition~\ref{prop:price}(c), $c_p$ times the suffix constant in~(b), and equal to the suffix constant in~(a). Indeed all suffix arguments are at least $z$ and clipping is saturated.
+
+In~(a) removing the stay term leaves multiplier $\kappa/p$ and first suffix argument $2z+1$. In~(b), $p^e$ in $m$ cancels $p^{-e}$, leaving multiplier $\kappa$ and first argument $(e+1)z$. In both averages, suffix arguments step by $z+1$ with weights $(p-1)p^{-j-1}$ ($j\ge0$). Stop at the first argument at least $h$ or at $j=15$, whichever comes first. Bound the remaining conditional average between the first remaining value and the constant at $h$ by monotonicity (Lemma~\ref{lem:filled}(i) applied to the suffix), then multiply by the remaining mass $p^{-j}$.
+
+In~(c), set $t_j=jz+(j-e)_+$. Summation by parts rewrites the series as $\sum_{j\ge2}(p-1)p^{-j}F(t_j)-F(z)/p$. Apply the diagonal tail rule above with $t_j$ replacing $jz$, requiring $j\ge e$ before entering the affine tail and also at the numerical cutoff $p^{j-1}\ge10^{13}$, so the conditional mean load is $t_j+(z+1)/(p-1)$. Subtract $F(z)/p$ with opposite endpoints and clip negative bounds to zero. Let $\theta$ be the fraction of $[\alpha_0,\alpha_1]$ below $\delta_p$. Multiplying by $m=p^e$ gives $c_p(1-\theta)$ for the pure charge difference and $\theta\kappa_p(\alpha_0)\kappa_p(\alpha_1)$ for the clipping-factor difference. Finally, divide each nonnegative lower curvature in stored units by $2^8m$, rounding down for the ledger.
